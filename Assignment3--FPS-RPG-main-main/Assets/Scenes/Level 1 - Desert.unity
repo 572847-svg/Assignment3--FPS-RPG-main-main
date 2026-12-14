@@ -1033,7 +1033,6 @@ GameObject:
   - component: {fileID: 1135953944}
   - component: {fileID: 1135953943}
   - component: {fileID: 1135953942}
-  - component: {fileID: 1135953946}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -1138,29 +1137,6 @@ Transform:
   - {fileID: 38279116}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1135953946
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1135953941}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebcf45fab229ec74798bf6a62767bf84, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  Health: 100
-  hitMat: {fileID: 2100000, guid: 30465e5aa31324548bdc7dfdbfe8c145, type: 2}
-  currentPointIndex: 0
-  currentTarget: {x: 0, y: 0, z: 0}
-  positionThreshhold: 0
-  idleTime: 5
-  attackDistance: 5
-  maxVisionDistance: 20
-  minChasingHealth: 30
-  patrolPoints: []
-  state: 0
 --- !u!1 &1625173247
 GameObject:
   m_ObjectHideFlags: 0

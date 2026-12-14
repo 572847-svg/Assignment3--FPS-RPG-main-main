@@ -41,7 +41,7 @@ public class Enemy : MonoBehaviour
         playerTransform = GameObject.FindWithTag("Player").GetComponent<Transform>();
 
         GameObject patrolPointParent = GameObject.FindWithTag("PatrolPoint");
-        patrolPoints = patrolPointParent.GetComponentInChildren<Transform>().(t => t != patrolPointParent.transform).ToArray();
+        patrolPoints = patrolPointParent.GetComponentInChildren<Transform>().Where(t => t != patrolPointParent.transform).ToArray();
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -92,8 +92,15 @@ public class Enemy : MonoBehaviour
             case State.Attacking:
                 Attacking();
                 break;
+            case State.Chasing:
+                Chasing();
+                break;
         }
 
+        rb.linearVelocity = Vector3.zero;
+
+        LookForPlayer();
+        SetLastKnownPlayerLocation();
     }
 
     private void LookForPlayer()
@@ -103,15 +110,54 @@ public class Enemy : MonoBehaviour
 
     private void Idle()
     {
+        agent.ResetPath();
 
+        idleTimerCounter = idleTime;
+
+        state = State.Patrolling;
+        idleTimerCounter = idleTime;
     }
 
     private void Patrolling()
     {
+        if(Vector3.Distance(currentTarget, transform.position) < positionThreshhold)
+        {
+            float chance = Random.Range(0, 100);
 
+            if(chance < 10)
+            {
+                state = State.Idle;
+                return;
+            }
+
+            currentPointIndex++;
+            currentTarget = patrolPoints[currentPointIndex % patrolPoints.Length].position;
+        }
     }
 
     private void Attacking()
+    {
+        idleTimerCounter = idleTime;
+        agent.ResetPath();
+
+        //Shoot();
+
+        if(Health < minChasingHealth)
+        {
+            state = State.Patrolling;
+        }
+        else
+        {
+             state = State.Chasing;
+        }
+    }
+
+    private void Chasing()
+    {
+
+    }
+
+    private void SetLastKnownPlayerLocation()
     {
 
     }
