@@ -7,6 +7,8 @@ public class Enemy2 : MonoBehaviour
     public Transform Player;
     public LayerMask whatIsGround, whatIsPlayer;
 
+    public int Health;
+
     //patrolling
     public Vector3 walkPoint;
     bool walkPointSet;
@@ -80,10 +82,12 @@ public class Enemy2 : MonoBehaviour
         {
             ///Attack Code
             Rigidbody rb = Instantiate(Revolver_Bullet, transform.position, Quaternion.identity).GetComponent<Rigidbody>();
-            rb.AddForce(Vector3.forward * 32f, ForceMode.Impulse);
-            
+
+            rb.AddForce(transform.forward * 32f, ForceMode.Impulse);
+            rb.AddForce(transform.up * 8f, ForceMode.Impulse);
+
             ///
-            
+
             alreadyAttacked = true;
             Invoke(nameof(ResetAttack), timeBetweenAttacks);
         }
@@ -92,5 +96,17 @@ public class Enemy2 : MonoBehaviour
     private void ResetAttack()
     {
         alreadyAttacked = false;
+    }
+
+    public void TakeDamage(int Damage)
+    {
+        Health -= Damage;
+
+        if (Health <= 0) Invoke(nameof(DestroyEnemy), 0.5f);
+    }
+
+    private void DestroyEnemy()
+    {
+        Destroy(gameObject);
     }
 }
