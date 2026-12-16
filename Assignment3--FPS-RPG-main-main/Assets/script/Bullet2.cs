@@ -1,8 +1,10 @@
+using TMPro;
 using UnityEngine;
 
 public class RevolverProjectile : MonoBehaviour
 {
     public GameObject Revolver_Bullet;
+
 
     public float shootForce, upwardForce;
 
@@ -12,11 +14,16 @@ public class RevolverProjectile : MonoBehaviour
     
     int bulletsLeft, bulletsShot;
 
+    public Rigidbody PlayerRb;
+    public float recoilForce;
+
     bool shooting, readyToShoot, reloading;
 
     public Camera Cam;
-    public Transform attackPoint;
-    //public Transform BulletSpawnPoint;
+    //public Transform attackPoint;
+    public Transform BulletSpawnPoint;
+
+    public TextMeshProUGUI ammunitionDisplay;
 
     public bool allowInvoke = true;
 
@@ -29,12 +36,19 @@ public class RevolverProjectile : MonoBehaviour
     private void Update()
     {
         MyInput();
+
+        if (ammunitionDisplay != null)
+            ammunitionDisplay.SetText(bulletsLeft / bulletPerTap + " / " + magSize / bulletPerTap);
     }
 
     private void MyInput()
     {
         if (allowButtonHold) shooting = Input.GetKey(KeyCode.Mouse0);
         else shooting = Input.GetKeyDown(KeyCode.Mouse0);
+
+        if (Input.GetKeyDown(KeyCode.R) && bulletsLeft < magSize && !reloading) Reload();
+
+        if (readyToShoot && shooting && !reloading && bulletsLeft <= 0) Reload();
 
         if (readyToShoot && shooting && !reloading && bulletsLeft > 0)
         {
@@ -58,14 +72,14 @@ public class RevolverProjectile : MonoBehaviour
         else
             targetPoint = ray.GetPoint(75);
 
-        Vector3 directionWithoutSpread = targetPoint - attackPoint.position;
+        Vector3 directionWithoutSpread = targetPoint - BulletSpawnPoint.position;
 
         float x = Random.Range(-spread, spread);
         float y = Random.Range(-spread, spread);
 
         Vector3 directionWithSpread = directionWithoutSpread + new Vector3(x, y, 0);
 
-        GameObject Bullet = Instantiate(Revolver_Bullet, attackPoint.position, Quaternion.identity);
+        GameObject Bullet = Instantiate(Revolver_Bullet, BulletSpawnPoint.position, Quaternion.identity);
 
         Bullet.transform.forward = directionWithSpread.normalized;
 
@@ -79,6 +93,8 @@ public class RevolverProjectile : MonoBehaviour
         {
             Invoke("ResetShot", timeBetweenShooting);
             allowInvoke = false;
+
+            PlayerRb.AddForce(-directionWithSpread.normalized * recoilForce, ForceMode.Impulse);
         }
 
         if (bulletsShot < bulletPerTap && bulletsLeft > 0)
@@ -87,6 +103,19 @@ public class RevolverProjectile : MonoBehaviour
 
     private void ResetShot()
     {
+        readyToShoot = true;
+        allowInvoke = true;
+    }
 
+    private void Reload()
+    {
+        reloading = true;
+        Invoke("ReloadFinished", reloadTime);
+    }
+
+    private void ReloadFinished()
+    {
+        bulletsLeft = magSize;
+        reloading = false;
     }
 }

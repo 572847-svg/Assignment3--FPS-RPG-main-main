@@ -639,7 +639,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6548879496589514802}
-  - component: {fileID: 3268842386695667493}
+  - component: {fileID: 7872532300075305847}
   m_Layer: 0
   m_Name: Revolver_LP
   m_TagString: Untagged
@@ -674,7 +674,7 @@ Transform:
   - {fileID: 1953268978751734221}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3268842386695667493
+--- !u!114 &7872532300075305847
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -683,14 +683,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 5884405469530735240}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 224ff7c8d6b4cfb4195319500f48d885, type: 3}
+  m_Script: {fileID: 11500000, guid: 8065bede5f70d5142af4eb850b3f3da4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gun
-  reloadTime: 2.5
-  fireRate: 0.6
-  magSize: 7
+  m_EditorClassIdentifier: Assembly-CSharp::RevolverProjectile
   Revolver_Bullet: {fileID: 19026177839507540, guid: b7ae10a17e67dc74eade85509a3d702f, type: 3}
+  shootForce: 300
+  upwardForce: 0
+  timeBetweenShooting: 0.5
+  spread: 1
+  reloadTime: 0
+  timeBetweenShots: 0
+  magSize: 7
+  bulletPerTap: 1
+  allowButtonHold: 0
+  PlayerRb: {fileID: 0}
+  recoilForce: 0
+  Cam: {fileID: 0}
   BulletSpawnPoint: {fileID: 8791780331659629993}
+  ammunitionDisplay: {fileID: 0}
+  allowInvoke: 1
 --- !u!1 &7065678250186275707
 GameObject:
   m_ObjectHideFlags: 0
